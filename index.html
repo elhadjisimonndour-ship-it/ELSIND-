@@ -4,10 +4,15 @@
 <meta name="description" content="EHSN accompagne les professionnels au Sénégal dans la création de sites web, la présence en ligne et les services administratifs et bureautiques.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_SN">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://elsind10.netlify.app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta property="og:title" content="EHSN | Création de sites web pour professionnels">
 <meta property="og:description" content="Des sites web clairs, rapides et adaptés au téléphone pour les professionnels au Sénégal.">
+<meta property="og:url" content="https://elsind10.netlify.app/">
 <title>EHSN | Création de sites web pour professionnels au Sénégal</title>
-<meta name="description" content="Sites web professionnels au Sénégal pour hôtels, restaurants, commerces et entreprises. À partir de 75 000 FCFA.">
+
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--n:#062a66;--b:#0a5bd3;--j:#ffd21f;--v:#137a3a;--f:#f2f7ff}
@@ -43,7 +48,63 @@ button,input,select,textarea{font:inherit}input,select,textarea{min-height:48px}
 @media(max-width:640px){header{padding:12px 5%;} .menu-toggle{display:inline-flex;align-items:center;gap:8px}header nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 4px}header nav.open{display:flex}header nav a{padding:10px 8px;border-top:1px solid #ffffff25}.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(2.35rem,11vw,3.4rem)}h2{font-size:2rem}.o{padding:20px}.flot{right:12px;bottom:12px;padding:11px 16px}}
 @media(min-width:850px){.hero{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style></head><body>
+
+/* Améliorations visuelles et confort d’utilisation */
+body{background:#f8faff;color:#152541}
+header{box-shadow:0 8px 24px #061b3a24;backdrop-filter:blur(10px)}
+header b a{letter-spacing:.3px}
+nav a{border-radius:7px;transition:background .2s ease,color .2s ease}
+nav a:hover{background:#ffffff18;text-decoration:none}
+section{padding-top:clamp(48px,7vw,78px);padding-bottom:clamp(48px,7vw,78px)}
+.hero{position:relative;isolation:isolate;background:linear-gradient(135deg,#f0f6ff 0%,#fff 58%,#fff8d9 100%);border-radius:24px;margin-top:28px;margin-bottom:28px;padding:clamp(24px,5vw,58px);box-shadow:0 18px 48px #092b5b12;overflow:hidden}
+.hero:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffd21f22;right:-90px;top:-100px;z-index:-1}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 16px 36px #062a6624;border:5px solid #fff}
+.hero p:not(.slogan){max-width:58ch}
+.slogan{border-radius:6px;box-shadow:4px 5px 0 #062a6612}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;box-shadow:0 5px 14px #062a6618}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px #062a6628}
+.grid{gap:22px}
+.liste ul{background:#fff;border:1px solid #e4ecf8;border-radius:16px;padding:12px 22px;box-shadow:0 8px 24px #092b5b0b}
+.liste li{font-size:1.05rem}
+.o{background:#fff;border:1px solid #dce7f7;box-shadow:0 12px 30px #092b5b12;transition:transform .2s ease,box-shadow .2s ease}
+.o:hover{transform:translateY(-4px);box-shadow:0 18px 38px #092b5b1c}
+.o.r{border-color:var(--v);box-shadow:0 14px 34px #137a3a1c}
+.o ul li{padding:5px 0}
+.o .prix{letter-spacing:-1px}
+#autres figure{background:#fff;padding:12px;border:1px solid #e4ecf8;border-radius:14px;box-shadow:0 8px 22px #092b5b0b}
+#autres figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#contact{background:linear-gradient(135deg,#edf4ff,#fff);border-radius:22px;margin-bottom:42px}
+#contact form{background:#fff;padding:clamp(18px,4vw,30px);border-radius:16px;border:1px solid #e1eafa;box-shadow:0 12px 30px #092b5b10}
+#contact label{font-weight:600;color:var(--n)}
+input,select,textarea{border-color:#b8c9e2;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--b);outline:3px solid #0a5bd326}
+footer{line-height:1.9}
+.flot{box-shadow:0 8px 24px #0004}
+@media(max-width:640px){
+  .hero{margin:14px 12px 22px;border-radius:18px;gap:22px}
+  .hero>div>p:last-child{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .btn{width:100%}
+  .liste ul{padding:8px 18px}
+  .o:hover{transform:none}
+  #contact{margin-left:12px;margin-right:12px;border-radius:18px}
+  .flot{bottom:14px;right:14px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.o{transition:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "EHSN — Création de sites web pour professionnels",
+  "url": "https://elsind10.netlify.app/",
+  "description": "Création de sites web clairs, rapides et adaptés au téléphone pour les professionnels au Sénégal, avec services administratifs et bureautiques.",
+  "areaServed": {"@type": "Country", "name": "Sénégal"},
+  "telephone": "+221769489072",
+  "availableLanguage": "French",
+  "serviceType": ["Création de sites web professionnels", "Sites vitrines", "Catalogues en ligne", "Services administratifs et bureautiques"]
+}
+</script>
+</head><body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header><b><a href="#accueil" style="color:inherit;text-decoration:none">EHSN Création web</a></b><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav">☰ Menu</button><nav id="siteNav" aria-label="Navigation principale"><a href="#services">Services</a><a href="#offres">Tarifs</a><a href="#autres">Bureautique</a><a href="#contact">Contact</a></nav></header>
 <main id="contenu">
