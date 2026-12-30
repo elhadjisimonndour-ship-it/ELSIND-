@@ -268,7 +268,7 @@ footer{line-height:1.9}
     link.addEventListener("click", () => { choice.value = link.dataset.f; });
   });
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const name = document.getElementById("nom").value.trim();
@@ -277,8 +277,23 @@ footer{line-height:1.9}
     const city = document.getElementById("ville").value.trim();
     const budget = document.getElementById("budget").value;
     const deadline = document.getElementById("delai").value;
-    const text = `Bonjour, je suis ${name} (${activity}). Formule ou service : ${choice.value}. Ville : ${city || "À préciser"}. Budget : ${budget || "À discuter"}. Délai : ${deadline || "À discuter"}. Besoin : ${message || "À préciser"}`;
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    const waWindow = window.open("about:blank", "_blank");
+    let reference = "";
+    let saved = false;
+    try {
+      const response = await [object Promise];
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Enregistrement impossible");
+      reference = result.reference || "";
+      saved = true;
+    } catch (error) {
+      console.error("ELSIND request save failed", error);
+    }
+    const text = `Bonjour, je suis ${name} (${activity}). Formule ou service : ${choice.value}. ${reference ? "Référence site : " + reference + ". " : ""}Ville : ${city || "À préciser"}. Budget : ${budget || "À discuter"}. Délai : ${deadline || "À discuter"}. Besoin : ${message || "À préciser"}`;
+    const note = form.querySelector(".form-note");
+    if (note) note.textContent = saved ? "Demande enregistrée dans le suivi administratif (" + reference + "). Envoyez le message WhatsApp pour la transmettre." : "L’enregistrement administratif a échoué ; vous pouvez tout de même envoyer votre demande par WhatsApp.";
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    if (waWindow) waWindow.location.href = url; else window.location.href = url;
   });
 })();
 </script>
